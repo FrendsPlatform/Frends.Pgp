@@ -1,4 +1,4 @@
-﻿namespace Frends.Pgp.EncryptFile.Definitions;
+namespace Frends.Pgp.EncryptFile.Definitions;
 
 /// <summary>
 /// Enumeration of supported compression types for PGP encryption.

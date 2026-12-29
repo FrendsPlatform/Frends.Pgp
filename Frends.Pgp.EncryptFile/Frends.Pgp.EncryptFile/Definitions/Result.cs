@@ -1,4 +1,4 @@
-﻿namespace Frends.Pgp.EncryptFile.Definitions;
+namespace Frends.Pgp.EncryptFile.Definitions;
 
 /// <summary>
 /// Result of the task.

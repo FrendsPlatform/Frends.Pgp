@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using Frends.Pgp.EncryptFile.Definitions;
 using NUnit.Framework;

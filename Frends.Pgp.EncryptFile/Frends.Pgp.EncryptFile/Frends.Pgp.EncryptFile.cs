@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.IO;
 using System.Threading;
@@ -15,7 +15,7 @@ namespace Frends.Pgp.EncryptFile;
 public static class Pgp
 {
     /// <summary>
-    /// Encrypts a file using public or private key. Additionally can be configured to use key rings.
+    /// Encrypts a file using public or private key. Additionally, can be configured to use key rings.
     /// [Documentation](https://tasks.frends.com/tasks/frends-tasks/Frends-Pgp-EncryptFile)
     /// </summary>
     /// <param name="input">Essential parameters.</param>
@@ -46,11 +46,18 @@ public static class Pgp
             using var compressedOut = PgpServices.GetCompressionStream(encryptedOut, options);
 
             // signature init - if necessary
-            var signatureGenerator = options.SignWithPrivateKey ? PgpServices.InitPgpSignatureGenerator(compressedOut, options) : null;
+            var signatureGenerator = options.SignWithPrivateKey
+                ? PgpServices.InitPgpSignatureGenerator(compressedOut, options)
+                : null;
 
             // writing to configured output
             var literalDataGenerator = new PgpLiteralDataGenerator();
-            using var literalOut = literalDataGenerator.Open(compressedOut, PgpLiteralData.Binary, inputFile.Name, inputFile.Length, DateTime.Now);
+            using var literalOut = literalDataGenerator.Open(
+                compressedOut,
+                PgpLiteralData.Binary,
+                inputFile.Name,
+                inputFile.Length,
+                DateTime.Now);
             using var inputStream = inputFile.OpenRead();
 
             var buf = new byte[options.EncryptBufferSize * 1024];
@@ -61,11 +68,11 @@ public static class Pgp
                 cancellationToken.ThrowIfCancellationRequested();
                 literalOut.Write(buf, 0, len);
                 if (options.SignWithPrivateKey && signatureGenerator != null)
-                    signatureGenerator?.Update(buf, 0, len);
+                    signatureGenerator.Update(buf, 0, len);
             }
 
             if (options.SignWithPrivateKey && signatureGenerator != null)
-                signatureGenerator?.Generate().Encode(compressedOut);
+                signatureGenerator.Generate().Encode(compressedOut);
 
             return new Result(true, input.OutputFilePath);
         }

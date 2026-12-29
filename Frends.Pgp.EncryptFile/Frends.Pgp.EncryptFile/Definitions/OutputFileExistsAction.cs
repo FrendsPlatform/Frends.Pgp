@@ -1,4 +1,4 @@
-﻿namespace Frends.Pgp.EncryptFile.Definitions;
+namespace Frends.Pgp.EncryptFile.Definitions;
 
 /// <summary>
 /// Enumeration for the action if the output file already exists.

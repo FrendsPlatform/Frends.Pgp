@@ -84,7 +84,7 @@ public class UnitTests : EncryptFileTestBase
         var result = Pgp.EncryptFile(input, options, default);
         string textResult = File.ReadAllText(result.FilePath);
 
-        Assert.That(textResult, Does.StartWith($"-----BEGIN PGP MESSAGE-----\r\nVersion: BouncyCastle.NET Cryptography (OpenPGP-only, net6.0) v2.0.0.1\r\n\r\n"));
+        Assert.That(textResult, Does.StartWith($"-----BEGIN PGP MESSAGE-----{Environment.NewLine}Version: BouncyCastle.NET Cryptography (OpenPGP-only, net6.0) v2.0.0.1{Environment.NewLine}{Environment.NewLine}"));
         Assert.That(textResult, Does.EndWith($"-----END PGP MESSAGE-----{Environment.NewLine}"));
     }
 
