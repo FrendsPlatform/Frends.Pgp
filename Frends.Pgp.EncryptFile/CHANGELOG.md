@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.2.0] - 2026-12-29
+
+### Changed
+
+- Changed the default encryption algorithm from CAST5 to AES-256. Existing processes retain their stored algorithm values and are unaffected; legacy algorithms remain selectable for compatibility.
+
 ## [2.1.0] - 2026-07-24
 
 ### Changed

@@ -1,6 +1,8 @@
 using System;
+using System.ComponentModel;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Text.RegularExpressions;
 using Frends.Pgp.EncryptFile.Definitions;
@@ -24,6 +26,7 @@ public class UnitTests : EncryptFileTestBase
     [Test]
     public void EncryptFile()
     {
+        input.EncryptionAlgorithm = PgpEncryptEncryptionAlgorithm.Cast5;
         var result = Pgp.EncryptFile(input, options, default);
         var resultContent = File.ReadAllText(result.FilePath);
         string expected = "-----BEGINPGPMESSAGE-----Version:BouncyCastle.NETCryptography(OpenPGP-only,net6.0)v2.0.0.1hIwDzoB5W4N7pN4B";
@@ -43,6 +46,7 @@ public class UnitTests : EncryptFileTestBase
     {
         string expected = "-----BEGINPGPMESSAGE-----Version:BouncyCastle.NETCryptography(OpenPGP-only,net6.0)v2.0.0.1hIwDzoB5W4N7pN4B";
 
+        input.EncryptionAlgorithm = PgpEncryptEncryptionAlgorithm.Cast5;
         input.PublicKeyId = publicKeyId;
 
         var result = Pgp.EncryptFile(input, options, default);
@@ -57,6 +61,7 @@ public class UnitTests : EncryptFileTestBase
     {
         string expected = "-----BEGINPGPMESSAGE-----Version:BouncyCastle.NETCryptography(OpenPGP-only,net6.0)v2.0.0.1hIwDzoB5W4N7pN4B";
 
+        input.EncryptionAlgorithm = PgpEncryptEncryptionAlgorithm.Cast5;
         input.PublicKeySource = PublicKeySource.String;
         input.PublicKeyString = File.ReadAllText(Path.Combine(GetWorkDir(), "pub.asc"));
 
@@ -79,8 +84,17 @@ public class UnitTests : EncryptFileTestBase
         var result = Pgp.EncryptFile(input, options, default);
         string textResult = File.ReadAllText(result.FilePath);
 
-        Assert.That(textResult, Does.StartWith($"-----BEGIN PGP MESSAGE-----\r\nVersion: BouncyCastle.NET Cryptography (OpenPGP-only, net6.0) v2.0.0.1\r\n\r\nhIwDzoB5W4N7pN4B"));
+        Assert.That(textResult, Does.StartWith($"-----BEGIN PGP MESSAGE-----{Environment.NewLine}Version: BouncyCastle.NET Cryptography (OpenPGP-only, net6.0) v2.0.0.1{Environment.NewLine}{Environment.NewLine}"));
         Assert.That(textResult, Does.EndWith($"-----END PGP MESSAGE-----{Environment.NewLine}"));
+    }
+
+    [Test]
+    public void EncryptionAlgorithm_DefaultsToAes256()
+    {
+        var property = typeof(Input).GetProperty(nameof(Input.EncryptionAlgorithm));
+
+        Assert.That(input.EncryptionAlgorithm, Is.EqualTo(PgpEncryptEncryptionAlgorithm.Aes256));
+        Assert.That(property.GetCustomAttribute<DefaultValueAttribute>().Value, Is.EqualTo(PgpEncryptEncryptionAlgorithm.Aes256));
     }
 
     [Test(Description = "Encryption algorithm, compression type and signature hash combination tests")]

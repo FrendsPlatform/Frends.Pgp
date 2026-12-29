@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
 namespace Frends.Pgp.EncryptFile.Definitions;
@@ -66,9 +66,10 @@ public class Input
     public string PublicKeyId { get; set; }
 
     /// <summary>
-    /// Encryption algorithm to use
+    /// Encryption algorithm to use. AES-256 is recommended for new implementations.
+    /// Legacy algorithms remain available for compatibility.
     /// </summary>
-    /// <example>PgpEncryptEncryptionAlgorithm.Cast5</example>
-    [DefaultValue(PgpEncryptEncryptionAlgorithm.Cast5)]
-    public PgpEncryptEncryptionAlgorithm EncryptionAlgorithm { get; set; } = PgpEncryptEncryptionAlgorithm.Cast5;
+    /// <example>PgpEncryptEncryptionAlgorithm.Aes256</example>
+    [DefaultValue(PgpEncryptEncryptionAlgorithm.Aes256)]
+    public PgpEncryptEncryptionAlgorithm EncryptionAlgorithm { get; set; } = PgpEncryptEncryptionAlgorithm.Aes256;
 }
