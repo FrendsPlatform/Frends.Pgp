@@ -1,4 +1,4 @@
-﻿namespace Frends.Pgp.EncryptFile.Definitions;
+namespace Frends.Pgp.EncryptFile.Definitions;
 
 /// <summary>
 /// Enumeration of supported encryption algorithms for PGP encryption.
@@ -14,9 +14,6 @@ public enum PgpEncryptEncryptionAlgorithm
     /// <summary>AES with 256-bit key; secure and widely used, recommended for highest security.</summary>
     Aes256,
 
-    /// <summary>Blowfish: symmetric cipher, moderately secure, older algorithm.</summary>
-    Blowfish,
-
     /// <summary>Camellia with 128-bit key; secure, alternative to AES.</summary>
     Camellia128,
 
@@ -26,18 +23,21 @@ public enum PgpEncryptEncryptionAlgorithm
     /// <summary>Camellia with 256-bit key; secure, alternative to AES.</summary>
     Camellia256,
 
-    /// <summary>CAST5: older symmetric cipher, moderately secure.</summary>
-    Cast5,
-
-    /// <summary>DES: outdated and insecure, provided only for legacy compatibility.</summary>
-    Des,
-
-    /// <summary>IDEA: older symmetric cipher, moderately secure, legacy use.</summary>
-    Idea,
-
-    /// <summary>Triple DES (3DES): improves DES security, but slower and not recommended for new implementations.</summary>
-    TripleDes,
-
     /// <summary>Twofish: symmetric cipher, secure, alternative to AES.</summary>
     Twofish,
+
+    /// <summary>Blowfish: legacy symmetric cipher; legacy compatibility only.</summary>
+    Blowfish,
+
+    /// <summary>CAST5: legacy 64-bit-block cipher; legacy compatibility only.</summary>
+    Cast5,
+
+    /// <summary>DES: outdated and insecure; legacy compatibility only.</summary>
+    Des,
+
+    /// <summary>IDEA: legacy symmetric cipher; legacy compatibility only.</summary>
+    Idea,
+
+    /// <summary>Triple DES (3DES) cipher; legacy compatibility only.</summary>
+    TripleDes,
 }
